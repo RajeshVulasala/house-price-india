@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House Price Predictor</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        form { max-width: 600px; }
+        label { display: inline-block; width: 250px; margin: 5px 0; }
+        input[type="number"], input[type="checkbox"] { margin: 5px 0; }
+        input[type="submit"] { padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        input[type="submit"]:hover { background-color:linear-gradient( blue, red,orange,pink,yellow,green,black); }
+        h2 { color: #0066cc; }
+        /* #submit:hover{
+            /* background-color: linear-gradient(blue, red,orange,pink,yellow,green,black); */
+        /* } */ 
+    </style>
+</head>
+<body>
+    <h1>House Price Predictor</h1>
+    <form method="POST">
+        <label>Number of Bedrooms:</label><input type="number" name="bedrooms" value="4" required><br>
+        <label>Number of Bathrooms:</label><input type="number" name="bathrooms" value="2.5" step="0.25" required><br>
+        <label>Living Area (sq ft):</label><input type="number" name="living_area" value="3000" required><br>
+        <label>Lot Area (sq ft):</label><input type="number" name="lot_area" value="10000" required><br>
+        <label>Number of Floors:</label><input type="number" name="floors" value="2" step="0.5" required><br>
+        <label>Waterfront Present:</label><input type="checkbox" name="waterfront"><br>
+        <label>Number of Views:</label><input type="number" name="views" value="0" required><br>
+        <label>Condition (1-5):</label><input type="number" name="condition" value="3" min="1" max="5" required><br>
+        <label>Grade (1-13):</label><input type="number" name="grade" value="9" min="1" max="13" required><br>
+        <label>Area Excl. Basement (sq ft):</label><input type="number" name="area_excl_basement" value="2500" required><br>
+        <label>Basement Area (sq ft):</label><input type="number" name="basement_area" value="500" required><br>
+        <label>Built Year:</label><input type="number" name="built_year" value="2000" required><br>
+        <label>Renovation Year (0 if none):</label><input type="number" name="renovation_year" value="0" required><br>
+        <label>Postal Code:</label><input type="number" name="postal_code" value="122010" required><br>
+        <label>Latitude:</label><input type="number" name="latitude" value="52.9" step="0.0001" required><br>
+        <label>Longitude:</label><input type="number" name="longitude" value="-114.4" step="0.0001" required><br>
+        <label>Living Area Renovated (sq ft):</label><input type="number" name="living_area_renov" value="2800" required><br>
+        <label>Lot Area Renovated (sq ft):</label><input type="number" name="lot_area_renov" value="9500" required><br>
+        <label>Schools Nearby:</label><input type="number" name="schools_nearby" value="2" required><br>
+        <label>Distance from Airport (km):</label><input type="number" name="airport_distance" value="60" required><br>
+        <input type="submit" value="Predict Price" id="submit">
+    </form>
+    {% if prediction %}
+        <h2>{{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
